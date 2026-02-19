@@ -20,6 +20,7 @@ public class NoteController {
     @PostMapping
     public Note createNote(@Valid @RequestBody NoteRequest request){
         return noteService.createNote(
+                request.getUserId(),
                 request.getTitle(),
                 request.getContent()
         );

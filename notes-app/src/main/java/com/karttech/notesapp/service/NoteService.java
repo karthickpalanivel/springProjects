@@ -6,7 +6,7 @@ import java.util.List;
 
 public interface NoteService {
 
-    Note createNote(String title, String content);
+    public Note createNote(Long userId, String title, String content);
 
     List<Note> getAllNotes();
 

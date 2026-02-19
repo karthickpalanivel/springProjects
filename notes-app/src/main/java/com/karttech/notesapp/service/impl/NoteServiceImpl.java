@@ -1,8 +1,10 @@
 package com.karttech.notesapp.service.impl;
 
 
+import com.karttech.notesapp.entity.User;
 import com.karttech.notesapp.repository.NoteRepository;
 import com.karttech.notesapp.entity.Note;
+import com.karttech.notesapp.repository.UserRepository;
 import com.karttech.notesapp.service.NoteService;
 
 import lombok.RequiredArgsConstructor;
@@ -15,11 +17,17 @@ import java.util.List;
 public class NoteServiceImpl implements NoteService {
 
     private final NoteRepository noteRepository;
+    private final UserRepository userRepository;
 
     @Override
-    public Note createNote(String title, String content) {
+    public Note createNote(Long userId, String title, String content) {
+
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
         Note note = Note.builder()
                 .title(title)
+                .user(user)
                 .content(content)
                 .build();
 
